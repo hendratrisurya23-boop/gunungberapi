@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media Pembelajaran Interaktif — Gunung Berapi | Kelas X SMA Fase E</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red-50: #FCEBEB; --red-100: #F7C1C1; --red-200: #F09595;
+    --red-400: #E24B4A; --red-600: #A32D2D; --red-800: #791F1F; --red-900: #501313;
+    --amber-50: #FAEEDA; --amber-100: #FAC775; --amber-200: #EF9F27;
+    --amber-400: #BA7517; --amber-600: #854F0B; --amber-800: #633806;
+    --teal-50: #E1F5EE; --teal-100: #9FE1CB; --teal-200: #5DCAA5;
+    --teal-400: #1D9E75; --teal-600: #0F6E56; --teal-800: #085041;
+    --blue-50: #E6F1FB; --blue-100: #B5D4F4; --blue-400: #378ADD; --blue-800: #0C447C;
+    --gray-50: #F1EFE8; --gray-100: #D3D1C7; --gray-200: #B4B2A9;
+    --gray-400: #888780; --gray-600: #5F5E5A; --gray-800: #444441;
+    --surface: #FFFFFF;
+    --surface-2: #F7F6F3;
+    --surface-3: #F0EEE9;
+    --border: rgba(0,0,0,0.1);
+    --border-md: rgba(0,0,0,0.18);
+    --text-1: #1A1916;
+    --text-2: #5A5855;
+    --text-3: #8A8885;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    font-family: var(--font);
+    background: #1C1008;
+    overflow: hidden;
+  }
+
+  .app-frame {
+    width: 100vw; height: 100vh;
+    display: flex; flex-direction: column;
+    background: #1C1008;
+  }
+
+  /* ===== TOP CHROME BAR ===== */
+  .chrome-bar {
+    flex-shrink: 0;
+    background: #120B04;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 6px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .chrome-title {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .chrome-logo {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: linear-gradient(135deg, #B03A2E, #E74C3C);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; color: #fff;
+  }
+  .chrome-text { color: rgba(255,255,255,0.9); font-size: 12px; font-weight: 500; }
+  .chrome-sub { color: rgba(255,255,255,0.45); font-size: 10px; margin-top: 1px; }
+  .chrome-meta { display: flex; align-items: center; gap: 8px; }
+  .chrome-badge {
+    padding: 2px 10px; border-radius: 20px;
+    font-size: 9px; font-weight: 500;
+    background: rgba(239,159,39,0.18); color: #EF9F27;
+    border: 0.5px solid rgba(239,159,39,0.35);
+  }
+  .chrome-badge.green {
+    background: rgba(29,158,117,0.18); color: #1D9E75;
+    border-color: rgba(29,158,117,0.35);
+  }
+
+  /* ===== MAIN LAYOUT (16:9 centered) ===== */
+  .main-area {
+    flex: 1; display: flex;
+    align-items: center; justify-content: center;
+    padding: 12px;
+    min-height: 0;
+  }
+
+  .media-container {
+    width: 100%; max-width: min(100%, calc((100vh - 80px) * 16 / 9));
+    aspect-ratio: 16/9;
+    display: flex;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* ===== LEFT PANEL ===== */
+  .left-panel {
+    width: 50%; display: flex; flex-direction: column;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .panel-header {
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #7B1D1D 0%, #9B2C2C 40%, #C0392B 100%);
+    padding: 10px 14px;
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 10px;
+  }
+  .panel-header-main { flex: 1; }
+  .panel-header-eyebrow {
+    color: rgba(255,255,255,0.65); font-size: 9px; letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 3px;
+  }
+  .panel-header-title {
+    color: #fff; font-size: 14px; font-weight: 600; line-height: 1.2;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .panel-header-title .ti { font-size: 16px; }
+  .panel-header-sub {
+    color: rgba(255,255,255,0.7); font-size: 9.5px; margin-top: 4px; line-height: 1.4;
+  }
+  .header-pill {
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.15);
+    border: 0.5px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 3px 10px;
+    color: #fff; font-size: 9px;
+    display: flex; align-items: center; gap: 4px;
+    white-space: nowrap;
+  }
+
+  /* ===== TABS ===== */
+  .tab-nav {
+    flex-shrink: 0;
+    display: flex;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    flex: 1; border: none; background: transparent;
+    padding: 7px 4px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-size: 9.5px; color: var(--text-3); font-family: var(--font);
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+    position: relative;
+  }
+  .tab-btn .ti { font-size: 14px; }
+  .tab-btn:hover { color: #B03A2E; background: var(--surface-2); }
+  .tab-btn.active {
+    color: #B03A2E; font-weight: 600;
+    border-bottom-color: #B03A2E;
+    background: var(--surface-2);
+  }
+  .tab-btn .badge-dot {
+    position: absolute; top: 5px; right: calc(50% - 12px);
+    width: 5px; height: 5px; border-radius: 50%;
+    background: #E24B4A;
+  }
+
+  .tab-content { flex: 1; overflow-y: auto; display: none; padding: 10px 12px 14px; }
+  .tab-content.active { display: block; }
+  .tab-content::-webkit-scrollbar { width: 3px; }
+  .tab-content::-webkit-scrollbar-thumb { background: var(--border-md); border-radius: 2px; }
+
+  /* ===== SHARED SECTION STYLES ===== */
+  .sec-label {
+    font-size: 9px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: #B03A2E;
+    display: flex; align-items: center; gap: 5px;
+    margin-bottom: 8px; padding-bottom: 6px;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .sec-label .ti { font-size: 13px; }
+
+  /* ===== TUJUAN PEMBELAJARAN ===== */
+  .info-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--red-50); color: var(--red-800);
+    border: 0.5px solid var(--red-100); border-radius: 20px;
+    padding: 3px 10px; font-size: 9px; margin-bottom: 9px;
+  }
+  .tp-item {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 8px 10px; margin-bottom: 5px;
+    background: var(--surface-2); border-radius: var(--radius-md);
+    border: 0.5px solid var(--border);
+    transition: border-color 0.15s;
+  }
+  .tp-item:hover { border-color: var(--border-md); }
+  .tp-num {
+    flex-shrink: 0;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: #B03A2E; color: #fff;
+    font-size: 9px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tp-text { font-size: 10.5px; color: var(--text-1); line-height: 1.55; }
+
+  .ppp-box {
+    margin-top: 10px; padding: 8px 10px;
+    background: var(--amber-50); border-radius: var(--radius-md);
+    border: 0.5px solid var(--amber-100);
+    font-size: 9.5px; color: var(--amber-800); line-height: 1.5;
+  }
+  .ppp-box strong { font-weight: 600; }
+
+  /* ===== MATERI ===== */
+  .materi-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden; margin-bottom: 7px;
+  }
+  .materi-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 7px 10px; background: var(--surface-2);
+    cursor: pointer; transition: background 0.1s;
+  }
+  .materi-head:hover { background: var(--surface-3); }
+  .materi-head-l { display: flex; align-items: center; gap: 8px; }
+  .materi-icon {
+    width: 22px; height: 22px; border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+  }
+  .materi-title { font-size: 10.5px; font-weight: 600; color: var(--text-1); }
+  .materi-head .ti-chevron-down {
+    font-size: 11px; color: var(--text-3);
+    transition: transform 0.2s;
+  }
+  .materi-head.open .ti-chevron-down { transform: rotate(180deg); }
+  .materi-body {
+    padding: 8px 10px;
+    border-top: 0.5px solid var(--border);
+    display: none;
+  }
+  .materi-body.open { display: block; }
+  .materi-body p { font-size: 10px; color: var(--text-2); line-height: 1.65; }
+  .materi-body ul { padding-left: 14px; margin-top: 5px; }
+  .materi-body li { font-size: 10px; color: var(--text-2); line-height: 1.7; }
+  .materi-body strong { color: var(--text-1); font-weight: 600; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+  .tag {
+    background: var(--teal-50); color: var(--teal-800);
+    border: 0.5px solid var(--teal-100); border-radius: 20px;
+    padding: 2px 8px; font-size: 8.5px; font-weight: 500;
+  }
+  .tag.red { background: var(--red-50); color: var(--red-800); border-color: var(--red-100); }
+  .tag.amber { background: var(--amber-50); color: var(--amber-800); border-color: var(--amber-100); }
+  .tag.blue { background: var(--blue-50); color: var(--blue-800); border-color: var(--blue-100); }
+
+  .status-row {
+    display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px;
+  }
+  .status-chip {
+    padding: 2px 8px; border-radius: 4px;
+    font-size: 9px; font-weight: 600;
+  }
+  .s-normal { background: #E1F5EE; color: #085041; }
+  .s-waspada { background: #FAEEDA; color: #633806; }
+  .s-siaga { background: #FAECE7; color: #4A1B0C; }
+  .s-awas { background: #FCEBEB; color: #501313; border: 1.5px solid #E24B4A; }
+
+  /* ===== EVALUASI ===== */
+  .eval-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .eval-stats {
+    display: flex; gap: 8px;
+  }
+  .eval-stat {
+    font-size: 9px; color: var(--text-3);
+    display: flex; align-items: center; gap: 3px;
+  }
+  .eval-stat .ti { font-size: 11px; }
+
+  .progress-track {
+    height: 5px; background: var(--surface-3);
+    border-radius: 3px; margin-bottom: 10px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, #B03A2E, #E24B4A);
+    border-radius: 3px; transition: width 0.3s ease;
+  }
+
+  .q-soal-num { font-size: 9px; color: var(--text-3); margin-bottom: 5px; }
+  .q-text {
+    font-size: 11px; font-weight: 500; color: var(--text-1);
+    line-height: 1.55; margin-bottom: 9px;
+    background: var(--surface-2);
+    border-radius: var(--radius-md);
+    padding: 8px 10px;
+    border-left: 3px solid #B03A2E;
+  }
+
+  .option-btn {
+    display: flex; align-items: flex-start; gap: 8px;
+    width: 100%; text-align: left;
+    border: 0.5px solid var(--border);
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    padding: 6px 10px; margin-bottom: 4px;
+    cursor: pointer; font-family: var(--font);
+    font-size: 10px; color: var(--text-1);
+    transition: all 0.12s; line-height: 1.5;
+  }
+  .option-btn:not(:disabled):hover {
+    background: var(--surface-2);
+    border-color: #B03A2E; color: #7B1D1D;
+  }
+  .option-btn:disabled { cursor: default; }
+  .option-btn.correct {
+    background: var(--teal-50); border-color: var(--teal-400);
+    color: var(--teal-800);
+  }
+  .option-btn.wrong {
+    background: var(--red-50); border-color: var(--red-400);
+    color: var(--red-800);
+  }
+  .option-lbl {
+    flex-shrink: 0;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--surface-2); border: 0.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 700; color: var(--text-3);
+    margin-top: 0.5px;
+  }
+  .correct .option-lbl { background: var(--teal-400); color: #fff; border-color: var(--teal-400); }
+  .wrong .option-lbl { background: var(--red-400); color: #fff; border-color: var(--red-400); }
+
+  .feedback-bar {
+    margin-top: 7px; padding: 5px 10px;
+    border-radius: var(--radius-md);
+    font-size: 9.5px; display: flex; align-items: flex-start; gap: 5px;
+    line-height: 1.5;
+  }
+  .feedback-bar .ti { font-size: 12px; flex-shrink: 0; margin-top: 0.5px; }
+  .fb-correct { background: var(--teal-50); color: var(--teal-800); }
+  .fb-wrong { background: var(--red-50); color: var(--red-800); }
+
+  .quiz-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 10px; gap: 6px;
+  }
+  .q-counter { font-size: 9px; color: var(--text-3); }
+
+  .nav-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 5px 12px; border-radius: var(--radius-md);
+    border: 0.5px solid var(--border);
+    background: var(--surface); cursor: pointer;
+    font-size: 9.5px; font-family: var(--font);
+    color: var(--text-2); transition: all 0.12s;
+  }
+  .nav-btn:hover:not(:disabled) { background: var(--surface-2); border-color: var(--border-md); }
+  .nav-btn:disabled { opacity: 0.4; cursor: default; }
+  .nav-btn.primary {
+    background: #B03A2E; color: #fff; border-color: #B03A2E;
+  }
+  .nav-btn.primary:hover { background: #8E2A20; }
+  .nav-btn .ti { font-size: 12px; }
+
+  /* Score screen */
+  .score-screen {
+    text-align: center; padding: 16px 10px;
+  }
+  .score-ring {
+    width: 80px; height: 80px; border-radius: 50%;
+    margin: 0 auto 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    border: 3px solid #B03A2E;
+    background: var(--red-50);
+  }
+  .score-big { font-size: 26px; font-weight: 700; color: #B03A2E; }
+  .score-denom { font-size: 11px; color: var(--red-600); }
+  .score-label { font-size: 10px; color: var(--text-2); margin-bottom: 10px; }
+  .feedback-result {
+    padding: 8px 12px; border-radius: var(--radius-md);
+    font-size: 10px; line-height: 1.5; margin-bottom: 10px;
+  }
+  .feedback-result.great { background: var(--teal-50); color: var(--teal-800); border: 0.5px solid var(--teal-200); }
+  .feedback-result.good { background: var(--amber-50); color: var(--amber-800); border: 0.5px solid var(--amber-100); }
+  .feedback-result.low { background: var(--red-50); color: var(--red-800); border: 0.5px solid var(--red-100); }
+  .score-detail-row {
+    display: flex; gap: 6px; justify-content: center; margin-bottom: 12px;
+  }
+  .score-chip {
+    padding: 3px 10px; border-radius: 20px;
+    font-size: 9px; font-weight: 600;
+  }
+  .sc-correct { background: var(--teal-50); color: var(--teal-800); }
+  .sc-wrong { background: var(--red-50); color: var(--red-800); }
+
+  /* ===== RIGHT PANEL (3D/AR) ===== */
+  .right-panel {
+    width: 50%; display: flex; flex-direction: column;
+    background: #0D0D1A; overflow: hidden;
+  }
+  .right-header {
+    flex-shrink: 0;
+    background: #14142A;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 7px 14px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .right-title {
+    color: #E8E6FF; font-size: 11px; font-weight: 500;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .right-title .ti { font-size: 14px; color: #EF9F27; }
+  .ar-pill {
+    display: flex; align-items: center; gap: 4px;
+    background: rgba(239,159,39,0.15);
+    border: 0.5px solid rgba(239,159,39,0.4);
+    color: #EF9F27; border-radius: 20px;
+    padding: 2px 10px; font-size: 9px;
+  }
+  .ar-pill::before {
+    content: ''; width: 5px; height: 5px; border-radius: 50%;
+    background: #EF9F27; display: inline-block;
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+
+  .iframe-wrap {
+    flex: 1; position: relative; overflow: hidden;
+  }
+  .iframe-wrap iframe {
+    width: 100%; height: 100%; border: none; display: block;
+  }
+  .iframe-label {
+    position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+    background: rgba(0,0,0,0.55); backdrop-filter: blur(4px);
+    color: rgba(255,255,255,0.55); font-size: 8.5px;
+    padding: 3px 12px; border-radius: 20px;
+    border: 0.5px solid rgba(255,255,255,0.1);
+    pointer-events: none; white-space: nowrap;
+  }
+
+  .right-footer {
+    flex-shrink: 0;
+    background: #0D0D1A;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 5px 14px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .right-footer span { font-size: 8.5px; color: rgba(255,255,255,0.3); }
+  .right-footer-tip { display: flex; align-items: center; gap: 4px; }
+  .right-footer-tip .ti { font-size: 11px; color: rgba(255,255,255,0.3); }
+
+  /* ===== BOTTOM STATUS BAR ===== */
+  .status-bar {
+    flex-shrink: 0;
+    background: #0E0804;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 4px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .status-bar-l { display: flex; align-items: center; gap: 12px; }
+  .status-item { display: flex; align-items: center; gap: 4px; color: rgba(255,255,255,0.35); font-size: 9px; }
+  .status-item .ti { font-size: 11px; }
+  .status-bar-r { color: rgba(255,255,255,0.25); font-size: 9px; }
+
+  /* print hide */
+  @media print { .chrome-bar, .status-bar { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="app-frame">
+
+  <!-- TOP CHROME BAR -->
+  <div class="chrome-bar">
+    <div class="chrome-title">
+      <div class="chrome-logo"><i class="ti ti-mountain" aria-hidden="true"></i></div>
+      <div>
+        <div class="chrome-text">Media Pembelajaran Interaktif Geografi</div>
+        <div class="chrome-sub">Penyusun: Hendra Trisurya, S.Pd. &nbsp;·&nbsp; SMAN 1 Sepang</div>
+      </div>
+    </div>
+    <div class="chrome-meta">
+      <span class="chrome-badge green"><i class="ti ti-school" aria-hidden="true"></i> Kelas X &nbsp;·&nbsp; Fase E</span>
+      <span class="chrome-badge"><i class="ti ti-certificate" aria-hidden="true"></i> Kurikulum Merdeka</span>
+    </div>
+  </div>
+
+  <!-- MAIN AREA -->
+  <div class="main-area">
+    <div class="media-container">
+
+      <!-- LEFT PANEL -->
+      <div class="left-panel">
+
+        <!-- Panel header -->
+        <div class="panel-header">
+          <div class="panel-header-main">
+            <div class="panel-header-eyebrow">Geografi · SMA · Fase E</div>
+            <div class="panel-header-title">
+              <i class="ti ti-mountain" aria-hidden="true"></i>
+              Vulkanisme — Gunung Berapi
+            </div>
+            <div class="panel-header-sub">
+              Hendra Trisurya, S.Pd. &nbsp;·&nbsp; SMAN 1 Sepang &nbsp;·&nbsp; Kelas X
+            </div>
+          </div>
+          <div class="header-pill">
+            <i class="ti ti-flame" aria-hidden="true"></i>
+            Interaktif
+          </div>
+        </div>
+
+        <!-- Tab nav -->
+        <nav class="tab-nav" role="tablist" aria-label="Navigasi materi">
+          <button class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab('tp', this)">
+            <i class="ti ti-target" aria-hidden="true"></i>
+            Tujuan
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('materi', this)">
+            <i class="ti ti-book-2" aria-hidden="true"></i>
+            Materi
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('evaluasi', this)">
+            <i class="ti ti-clipboard-check" aria-hidden="true"></i>
+            Evaluasi
+            <span class="badge-dot"></span>
+          </button>
+        </nav>
+
+        <!-- ===== TAB: TUJUAN PEMBELAJARAN ===== -->
+        <div id="tab-tp" class="tab-content active" role="tabpanel">
+          <div class="sec-label">
+            <i class="ti ti-target" aria-hidden="true"></i>
+            Tujuan pembelajaran
+          </div>
+          <p class="info-chip">
+            <i class="ti ti-info-circle" aria-hidden="true"></i>
+            Setelah mempelajari materi ini, peserta didik mampu:
+          </p>
+
+          <div class="tp-item">
+            <span class="tp-num">1</span>
+            <span class="tp-text">Menjelaskan pengertian <strong>vulkanisme</strong> dan proses terbentuknya gunung berapi berdasarkan aktivitas magma di dalam bumi.</span>
+          </div>
+          <div class="tp-item">
+            <span class="tp-num">2</span>
+            <span class="tp-text">Mengidentifikasi <strong>tipe-tipe gunung berapi</strong> (perisai, strato/komposit, dan kerucut sinder) beserta ciri-ciri morfologinya.</span>
+          </div>
+          <div class="tp-item">
+            <span class="tp-num">3</span>
+            <span class="tp-text">Menganalisis <strong>material erupsi</strong> yang dikeluarkan gunung berapi (eflata, efusiva, dan ekshalasi) serta dampaknya bagi lingkungan sekitar.</span>
+          </div>
+          <div class="tp-item">
+            <span class="tp-num">4</span>
+            <span class="tp-text">Mendeskripsikan <strong>gejala-gejala pra-erupsi</strong> gunung berapi sebagai dasar pemahaman mitigasi bencana vulkanik.</span>
+          </div>
+          <div class="tp-item">
+            <span class="tp-num">5</span>
+            <span class="tp-text">Mengaitkan <strong>persebaran gunung berapi</strong> di Indonesia dengan posisi lempeng tektonik dan Ring of Fire serta dampaknya bagi kehidupan.</span>
+          </div>
+          <div class="tp-item">
+            <span class="tp-num">6</span>
+            <span class="tp-text">Mengevaluasi <strong>manfaat dan bahaya</strong> aktivitas gunung berapi bagi masyarakat sekitar dengan perspektif yang berimbang dan kritis.</span>
+          </div>
+
+          <div class="ppp-box">
+            <i class="ti ti-award" aria-hidden="true"></i>
+            <strong>Profil Pelajar Pancasila yang dikembangkan:</strong> Beriman &amp; Bertakwa kepada Tuhan YME, Bernalar Kritis, Kreatif, serta Bergotong-royong.
+          </div>
+        </div>
+
+        <!-- ===== TAB: MATERI ===== -->
+        <div id="tab-materi" class="tab-content" role="tabpanel">
+          <div class="sec-label">
+            <i class="ti ti-book-2" aria-hidden="true"></i>
+            Uraian materi vulkanisme
+          </div>
+
+          <!-- Card 1 -->
+          <div class="materi-card">
+            <div class="materi-head open" onclick="toggleMateri(this)">
+              <div class="materi-head-l">
+                <div class="materi-icon" style="background:var(--red-50); color:#B03A2E;">
+                  <i class="ti ti-flame" aria-hidden="true"></i>
+                </div>
+                <span class="materi-title">1. Pengertian Vulkanisme</span>
+              </div>
+              <i class="ti ti-chevron-down" aria-hidden="true"></i>
+            </div>
+            <div class="materi-body open">
+              <p>Vulkanisme adalah segala peristiwa yang berkaitan dengan gerakan magma dari dalam bumi menuju ke permukaan. <strong>Magma</strong> adalah material berbentuk cair panas bersuhu 700–1.300°C yang berada di dalam litosfer. Saat magma mencapai permukaan dan mengalir, disebut <strong>lava</strong>.</p>
+              <div class="tag-row">
+                <span class="tag red">Magma</span>
+                <span class="tag red">Lava</span>
+                <span class="tag red">Litosfer</span>
+                <span class="tag red">Erupsi</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="materi-card">
+            <div class="materi-head" onclick="toggleMateri(this)">
+              <div class="materi-head-l">
+                <div class="materi-icon" style="background:var(--amber-50); color:var(--amber-600);">
+                  <i class="ti ti-mountain" aria-hidden="true"></i>
+                </div>
+                <span class="materi-title">2. Tipe-Tipe Gunung Berapi</span>
+              </div>
+              <i class="ti ti-chevron-down" aria-hidden="true"></i>
+            </div>
+            <div class="materi-body">
+              <ul>
+                <li><strong>Gunung Perisai (Shield Volcano)</strong> — lereng sangat landai, lava sangat encer (basaltik), erupsi tenang. Contoh: Mauna Loa, Hawaii.</li>
+                <li><strong>Gunung Strato/Komposit</strong> — lereng curam, tersusun lapisan lava dan material piroklastik, erupsi eksplosif. Contoh: Merapi, Semeru, Fuji.</li>
+                <li><strong>Kerucut Sinder (Cinder Cone)</strong> — berukuran kecil, lereng sangat curam, tersusun material piroklastik longgar, erupsi pendek.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag amber">Perisai</span>
+                <span class="tag amber">Strato</span>
+                <span class="tag amber">Sinder</span>
+                <span class="tag amber">Kaldera</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="materi-card">
+            <div class="materi-head" onclick="toggleMateri(this)">
+              <div class="materi-head-l">
+                <div class="materi-icon" style="background:var(--teal-50); color:var(--teal-600);">
+                  <i class="ti ti-droplets" aria-hidden="true"></i>
+                </div>
+                <span class="materi-title">3. Material Erupsi Gunung Berapi</span>
+              </div>
+              <i class="ti ti-chevron-down" aria-hidden="true"></i>
+            </div>
+            <div class="materi-body">
+              <ul>
+                <li><strong>Eflata/Piroklastik (padat)</strong> — bom vulkanik, lapili (kerikil), pasir, abu vulkanik.</li>
+                <li><strong>Efusiva/Lava (cair)</strong> — lava basalt (encer), lava andesit, lava rhiolit (kental).</li>
+                <li><strong>Ekshalasi (gas)</strong> — uap air (H₂O), CO₂, SO₂, H₂S, HCl.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Eflata</span>
+                <span class="tag">Efusiva</span>
+                <span class="tag">Ekshalasi</span>
+                <span class="tag">Lahar</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="materi-card">
+            <div class="materi-head" onclick="toggleMateri(this)">
+              <div class="materi-head-l">
+                <div class="materi-icon" style="background:var(--blue-50); color:var(--blue-800);">
+                  <i class="ti ti-alert-triangle" aria-hidden="true"></i>
+                </div>
+                <span class="materi-title">4. Gejala Pra-Erupsi &amp; Mitigasi</span>
+              </div>
+              <i class="ti ti-chevron-down" aria-hidden="true"></i>
+            </div>
+            <div class="materi-body">
+              <ul>
+                <li>Peningkatan aktivitas seismik (gempa vulkanik &amp; tremor)</li>
+                <li>Suhu kawah dan mata air di sekitar gunung meningkat</li>
+                <li>Perubahan deformasi tubuh gunung (dipantau GPS)</li>
+                <li>Peningkatan emisi gas SO₂ dan CO₂</li>
+                <li>Perubahan warna, bau, dan debit mata air sekitar</li>
+              </ul>
+              <p style="margin-top:7px; font-size:9.5px; font-weight:600; color:var(--text-2);">Status kesiagaan BPPTKG:</p>
+              <div class="status-row">
+                <span class="status-chip s-normal">Normal</span>
+                <span class="status-chip s-waspada">Waspada</span>
+                <span class="status-chip s-siaga">Siaga</span>
+                <span class="status-chip s-awas">⚠ Awas</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="materi-card">
+            <div class="materi-head" onclick="toggleMateri(this)">
+              <div class="materi-head-l">
+                <div class="materi-icon" style="background:var(--teal-50); color:var(--teal-600);">
+                  <i class="ti ti-world" aria-hidden="true"></i>
+                </div>
+                <span class="materi-title">5. Persebaran Gunung Berapi Indonesia</span>
+              </div>
+              <i class="ti ti-chevron-down" aria-hidden="true"></i>
+            </div>
+            <div class="materi-body">
+              <p>Indonesia memiliki <strong>±127 gunung berapi aktif</strong>, membentang dari Sabang sampai Merauke mengikuti jalur "Ring of Fire". Posisi Indonesia berada di pertemuan tiga lempeng besar: <strong>Indo-Australia, Eurasia, dan Lempeng Pasifik</strong>.</p>
+              <p style="margin-top:5px;">Manfaat vulkanisme: tanah subur, sumber energi panas bumi, bahan galian mineral, objek wisata.</p>
+              <div class="tag-row">
+                <span class="tag blue">Ring of Fire</span>
+                <span class="tag blue">127 gunung aktif</span>
+                <span class="tag blue">3 lempeng</span>
+                <span class="tag blue">Geothermal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== TAB: EVALUASI ===== -->
+        <div id="tab-evaluasi" class="tab-content" role="tabpanel">
+          <div class="sec-label">
+            <i class="ti ti-clipboard-check" aria-hidden="true"></i>
+            Evaluasi pilihan ganda
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="qprogress" style="width:10%"></div>
+          </div>
+          <div id="quiz-area"></div>
+        </div>
+
+      </div>
+      <!-- /LEFT PANEL -->
+
+      <!-- RIGHT PANEL: 3D/AR -->
+      <div class="right-panel">
+        <div class="right-header">
+          <div class="right-title">
+            <i class="ti ti-cube-3d-sphere" aria-hidden="true"></i>
+            Simulasi Interaktif 3D / AR — Gunung Berapi
+          </div>
+          <div class="ar-pill">
+            <i class="ti ti-augmented-reality" aria-hidden="true"></i>
+            &nbsp;Assemblr EDU
+          </div>
+        </div>
+
+        <div class="iframe-wrap">
+          <iframe
+            src="https://viewer.assemblrworld.com/Embed/-eH4xcdlE7S8kLPaw2lz"
+            allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen"
+            allowfullscreen
+            title="Simulasi 3D AR Gunung Berapi — Assemblr EDU"
+            loading="lazy"
+          ></iframe>
+          <div class="iframe-label">
+            <i class="ti ti-hand-finger" aria-hidden="true"></i>
+            Putar &amp; geser model · Tap objek untuk informasi
+          </div>
+        </div>
+
+        <div class="right-footer">
+          <div class="right-footer-tip">
+            <i class="ti ti-augmented-reality" aria-hidden="true"></i>
+            <span>Buka di perangkat AR untuk pengalaman immersif</span>
+          </div>
+          <span>© Hendra Trisurya, S.Pd. · SMAN 1 Sepang</span>
+        </div>
+      </div>
+      <!-- /RIGHT PANEL -->
+
+    </div>
+  </div>
+
+  <!-- BOTTOM STATUS BAR -->
+  <div class="status-bar" aria-hidden="true">
+    <div class="status-bar-l">
+      <span class="status-item"><i class="ti ti-book"></i> Geografi &middot; Vulkanisme</span>
+      <span class="status-item"><i class="ti ti-users"></i> Kelas X SMA Fase E</span>
+      <span class="status-item"><i class="ti ti-certificate"></i> Kurikulum Merdeka</span>
+    </div>
+    <span class="status-bar-r">Hendra Trisurya, S.Pd. &middot; SMAN 1 Sepang &middot; 2024/2025</span>
+  </div>
+
+</div>
+
+<!-- SCRIPTS -->
+<script>
+  // ========== QUIZ DATA ==========
+  const questions = [
+    {
+      q: "Vulkanisme adalah peristiwa yang berkaitan dengan...",
+      opts: [
+        "Pergeseran lempeng tektonik secara horizontal",
+        "Gerakan magma dari dalam bumi menuju ke permukaan",
+        "Pembentukan dataran tinggi akibat pengangkatan",
+        "Pelapukan batuan oleh air dan angin",
+        "Erosi yang membentuk lembah sungai"
+      ],
+      ans: 1
+    },
+    {
+      q: "Gunung berapi bertipe strato (komposit) memiliki ciri khas berupa...",
+      opts: [
+        "Lereng sangat landai dengan lava sangat encer",
+        "Tubuh kecil tersusun material piroklastik saja",
+        "Lereng curam tersusun lava dan material piroklastik berlapis",
+        "Berbentuk kubah tanpa kawah yang jelas",
+        "Terbentuk hanya di dasar laut"
+      ],
+      ans: 2
+    },
+    {
+      q: "Material vulkanik berupa padatan yang dilemparkan saat erupsi disebut...",
+      opts: [
+        "Efusiva",
+        "Ekshalasi",
+        "Lahar",
+        "Eflata (piroklastik)",
+        "Fumarol"
+      ],
+      ans: 3
+    },
+    {
+      q: "Gas vulkanik yang paling banyak dikeluarkan gunung berapi adalah...",
+      opts: [
+        "Nitrogen (N₂)",
+        "Hidrogen (H₂)",
+        "Karbon dioksida (CO₂)",
+        "Uap air (H₂O)",
+        "Oksigen (O₂)"
+      ],
+      ans: 3
+    },
+    {
+      q: "Salah satu gejala awal yang menandakan gunung berapi akan meletus adalah...",
+      opts: [
+        "Penurunan suhu kawah secara drastis",
+        "Meningkatnya aktivitas seismik berupa gempa tremor",
+        "Berkurangnya emisi gas SO₂",
+        "Pertumbuhan vegetasi lebat di lereng gunung",
+        "Meningkatnya debit air sungai di dataran rendah"
+      ],
+      ans: 1
+    },
+    {
+      q: "Indonesia memiliki banyak gunung berapi aktif karena berada di...",
+      opts: [
+        "Pusat lempeng Eurasia yang stabil",
+        "Zona divergen lempeng Amerika Selatan",
+        "Jalur pertemuan tiga lempeng tektonik (Ring of Fire)",
+        "Tepi lempeng Afrika yang bergerak ke utara",
+        "Zona subduksi lempeng Antartika"
+      ],
+      ans: 2
+    },
+    {
+      q: "Status gunung berapi di Indonesia yang tertinggi/paling berbahaya disebut...",
+      opts: [
+        "Normal",
+        "Waspada",
+        "Siaga",
+        "Awas",
+        "Kritis"
+      ],
+      ans: 3
+    },
+    {
+      q: "Gunung Mauna Loa di Hawaii merupakan contoh gunung berapi bertipe...",
+      opts: [
+        "Strato/komposit",
+        "Kerucut sinder",
+        "Kaldera",
+        "Perisai (shield)",
+        "Kubah lava"
+      ],
+      ans: 3
+    },
+    {
+      q: "Manfaat vulkanisme bagi kehidupan manusia antara lain adalah...",
+      opts: [
+        "Menyebabkan tanah menjadi tandus dan tidak subur",
+        "Abu vulkanik menyuburkan tanah pertanian",
+        "Meningkatkan risiko banjir di semua wilayah Indonesia",
+        "Menghasilkan gelombang tsunami secara langsung",
+        "Menurunkan suhu bumi secara permanen"
+      ],
+      ans: 1
+    },
+    {
+      q: "Proses keluarnya magma ke permukaan bumi melalui celah atau rekahan disebut...",
+      opts: [
+        "Intrusi magma",
+        "Batolit",
+        "Ekstrusi/erupsi magma",
+        "Sill magma",
+        "Lakolit"
+      ],
+      ans: 2
+    }
+  ];
+
+  const LABELS = ['A','B','C','D','E'];
+  let current = 0, score = 0, answered = [];
+
+  function renderQuiz() {
+    const area = document.getElementById('quiz-area');
+    const prog = document.getElementById('qprogress');
+
+    if (current >= questions.length) {
+      const pct = Math.round(score / questions.length * 100);
+      let fbClass, fbMsg;
+      if (pct >= 80) {
+        fbClass = 'great';
+        fbMsg = '🎉 Sangat Baik! Kamu menguasai materi vulkanisme ini dengan baik.';
+      } else if (pct >= 60) {
+        fbClass = 'good';
+        fbMsg = '👍 Cukup Baik! Pelajari kembali bagian yang masih keliru.';
+      } else {
+        fbClass = 'low';
+        fbMsg = '📚 Perlu Belajar Lebih Giat! Ulangi uraian materi terlebih dahulu.';
+      }
+      prog.style.width = '100%';
+      area.innerHTML = `
+        <div class="score-screen">
+          <div class="score-ring">
+            <span class="score-big">${score}</span>
+            <span class="score-denom">/ 10</span>
+          </div>
+          <div class="score-label">Nilai akhir: <strong>${pct}</strong></div>
+          <div class="score-detail-row">
+            <span class="score-chip sc-correct"><i class="ti ti-check"></i> ${score} Benar</span>
+            <span class="score-chip sc-wrong"><i class="ti ti-x"></i> ${10 - score} Salah</span>
+          </div>
+          <div class="feedback-result ${fbClass}">${fbMsg}</div>
+          <button class="nav-btn primary" style="width:100%; justify-content:center;" onclick="resetQuiz()">
+            <i class="ti ti-refresh"></i> &nbsp;Ulangi Evaluasi
+          </button>
+        </div>`;
+      return;
+    }
+
+    prog.style.width = ((current + 1) / questions.length * 100) + '%';
+    const q = questions[current];
+    const isAns = answered[current] !== undefined;
+
+    const optsHtml = q.opts.map((opt, i) => {
+      let cls = '';
+      if (isAns) {
+        if (i === q.ans) cls = 'correct';
+        else if (i === answered[current]) cls = 'wrong';
+      }
+      return `<button class="option-btn ${cls}" onclick="selectOpt(${i})" ${isAns ? 'disabled' : ''}>
+        <span class="option-lbl">${LABELS[i]}</span>
+        <span>${opt}</span>
+      </button>`;
+    }).join('');
+
+    let feedback = '';
+    if (isAns) {
+      if (answered[current] === q.ans) {
+        feedback = `<div class="feedback-bar fb-correct">
+          <i class="ti ti-check-circle"></i>
+          <span><strong>Benar!</strong> Jawaban yang tepat adalah pilihan <strong>${LABELS[q.ans]}</strong>.</span>
+        </div>`;
+      } else {
+        feedback = `<div class="feedback-bar fb-wrong">
+          <i class="ti ti-x-circle"></i>
+          <span><strong>Kurang tepat.</strong> Jawaban yang benar adalah pilihan <strong>${LABELS[q.ans]}: ${q.opts[q.ans]}</strong>.</span>
+        </div>`;
+      }
+    }
+
+    area.innerHTML = `
+      <div class="q-soal-num">Soal ${current + 1} dari ${questions.length}</div>
+      <div class="q-text">${q.q}</div>
+      ${optsHtml}
+      ${feedback}
+      <div class="quiz-nav">
+        <button class="nav-btn" onclick="prevQ()" ${current === 0 ? 'disabled' : ''}>
+          <i class="ti ti-arrow-left"></i> Sebelumnya
+        </button>
+        <span class="q-counter">${current + 1} / ${questions.length}</span>
+        ${isAns ? `<button class="nav-btn primary" onclick="nextQ()">
+          ${current === questions.length - 1 ? 'Lihat Nilai' : 'Selanjutnya'}
+          <i class="ti ti-arrow-right"></i>
+        </button>` : `<span></span>`}
+      </div>`;
+  }
+
+  function selectOpt(i) {
+    if (answered[current] !== undefined) return;
+    answered[current] = i;
+    if (i === questions[current].ans) score++;
+    renderQuiz();
+  }
+
+  function nextQ() {
+    if (current < questions.length) { current++; renderQuiz(); }
+  }
+
+  function prevQ() {
+    if (current > 0) { current--; renderQuiz(); }
+  }
+
+  function resetQuiz() {
+    current = 0; score = 0; answered = [];
+    renderQuiz();
+  }
+
+  // ========== TAB SWITCH ==========
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => {
+      t.classList.remove('active');
+    });
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected', 'false');
+    });
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+  }
+
+  // ========== ACCORDION MATERI ==========
+  function toggleMateri(head) {
+    const body = head.nextElementSibling;
+    const isOpen = head.classList.contains('open');
+    head.classList.toggle('open', !isOpen);
+    body.classList.toggle('open', !isOpen);
+  }
+
+  // Init
+  renderQuiz();
+</script>
+</body>
+</html>
